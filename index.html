@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh SDG Research Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-chart-line"></i>
+            <p>Loading Dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-globe-asia"></i>
+                <h1>🇧🇩 Bangladesh SDG Dashboard</h1>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>Dashboard
+                </button>
+                <button class="nav-btn" data-section="charts">
+                    <i class="fas fa-chart-bar"></i>Charts
+                </button>
+                <button class="nav-btn" data-section="tables">
+                    <i class="fas fa-table"></i>Tables
+                </button>
+                <button class="nav-btn" data-section="analysis">
+                    <i class="fas fa-analytics"></i>Analysis
+                </button>
+                <button class="nav-btn" data-section="export">
+                    <i class="fas fa-download"></i>Export
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="search-section">
+                    <h3><i class="fas fa-search"></i> Search & Filters</h3>
+                    <input type="text" id="globalSearch" placeholder="Search data..." class="search-input">
+                </div>
+                
+                <div class="filter-section">
+                    <h4>Data Filters</h4>
+                    <div class="filter-group">
+                        <label>Region:</label>
+                        <select id="regionFilter" class="form-control">
+                            <option value="">All Regions</option>
+                            <option value="coastal">Coastal Areas</option>
+                            <option value="inland">Inland Areas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Industry:</label>
+                        <select id="industryFilter" class="form-control">
+                            <option value="">All Industries</option>
+                            <option value="fishing">Fishing</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="tourism">Tourism</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>SDG Goals:</label>
+                        <select id="sdgFilter" class="form-control">
+                            <option value="">All Goals</option>
+                            <option value="1">Goal 1: No Poverty</option>
+                            <option value="5">Goal 5: Gender Equality</option>
+                            <option value="13">Goal 13: Climate Action</option>
+                            <option value="14">Goal 14: Life Below Water</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn--primary btn--full-width" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2>Research Dashboard Overview</h2>
+                    <p>Comprehensive analysis of Bangladesh's sustainable development initiatives</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="summary-card card-blue">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Population Impact</h3>
+                            <div class="card-value">35,000+</div>
+                            <p class="card-subtitle">Seasonal workers affected</p>
+                            <span class="card-trend positive">+12% annually</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card card-green">
+                        <div class="card-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Economic Value</h3>
+                            <div class="card-value">৳600-800M</div>
+                            <p class="card-subtitle">Annual industry value</p>
+                            <span class="card-trend positive">80% national production</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card card-red">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Climate Risk</h3>
+                            <div class="card-value">77.33%</div>
+                            <p class="card-subtitle">Cyclone exposure rate</p>
+                            <span class="card-trend negative">Increasing with climate change</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card card-purple">
+                        <div class="card-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>SDG Integration</h3>
+                            <div class="card-value">All 17</div>
+                            <p class="card-subtitle">Goals addressed simultaneously</p>
+                            <span class="card-trend positive">First comprehensive framework</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card card">
+                        <div class="card__body">
+                            <h3>Income Distribution by Worker Category</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="incomeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card card">
+                        <div class="card__body">
+                            <h3>Disaster Vulnerability Analysis</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="vulnerabilityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section id="charts" class="content-section">
+                <div class="section-header">
+                    <h2>Advanced Analytics Charts</h2>
+                    <p>Detailed visual analysis of key research metrics</p>
+                </div>
+
+                <div class="charts-grid-advanced">
+                    <div class="chart-card card">
+                        <div class="card__body">
+                            <h3>Fish Processing Rates by Species</h3>
+                            <div class="chart-container" style="position: relative; height: 350px;">
+                                <canvas id="fishProcessingChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card card">
+                        <div class="card__body">
+                            <h3>SDG Progress Framework</h3>
+                            <div class="chart-container" style="position: relative; height: 350px;">
+                                <canvas id="sdgRadarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card card full-width">
+                        <div class="card__body">
+                            <h3>Economic Impact vs Vulnerability Correlation</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="scatterChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tables Section -->
+            <section id="tables" class="content-section">
+                <div class="section-header">
+                    <h2>Data Tables</h2>
+                    <div class="table-controls">
+                        <select id="datasetSelect" class="form-control">
+                            <option value="fishProcessing">Fish Processing Data</option>
+                            <option value="disasterVulnerability">Disaster Vulnerability</option>
+                            <option value="sdgFramework">SDG Framework</option>
+                            <option value="incomeDistribution">Income Distribution</option>
+                        </select>
+                        <button class="btn btn--secondary" onclick="exportCSV()">
+                            <i class="fas fa-file-csv"></i> Export CSV
+                        </button>
+                        <button class="btn btn--secondary" onclick="exportJSON()">
+                            <i class="fas fa-file-code"></i> Export JSON
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper card">
+                    <div class="card__body">
+                        <div id="tableContainer"></div>
+                        
+                        <div class="pagination-controls">
+                            <button class="btn btn--outline" onclick="previousPage()">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <span id="pageInfo">Page 1 of 1</span>
+                            <button class="btn btn--outline" onclick="nextPage()">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section id="analysis" class="content-section">
+                <div class="section-header">
+                    <h2>Data Analysis</h2>
+                    <p>Generate custom analysis and insights</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="analysis-controls card">
+                        <div class="card__body">
+                            <h3>Analysis Parameters</h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Primary Dataset:</label>
+                                <select id="primaryDataset" class="form-control">
+                                    <option value="fishProcessing">Fish Processing</option>
+                                    <option value="disasterVulnerability">Disaster Vulnerability</option>
+                                    <option value="sdgFramework">SDG Framework</option>
+                                    <option value="incomeDistribution">Income Distribution</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Secondary Dataset:</label>
+                                <select id="secondaryDataset" class="form-control">
+                                    <option value="">None</option>
+                                    <option value="fishProcessing">Fish Processing</option>
+                                    <option value="disasterVulnerability">Disaster Vulnerability</option>
+                                    <option value="sdgFramework">SDG Framework</option>
+                                    <option value="incomeDistribution">Income Distribution</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Analysis Type:</label>
+                                <select id="analysisType" class="form-control">
+                                    <option value="summary">Summary Statistics</option>
+                                    <option value="correlation">Correlation Analysis</option>
+                                    <option value="trend">Trend Analysis</option>
+                                    <option value="comparison">Comparative Analysis</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn--primary btn--full-width" onclick="runAnalysis()">
+                                <i class="fas fa-play"></i> Run Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="analysis-results card">
+                        <div class="card__body">
+                            <h3>Analysis Results</h3>
+                            <div id="analysisOutput">
+                                <p class="text-muted">Select parameters and click "Run Analysis" to generate insights.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section id="export" class="content-section">
+                <div class="section-header">
+                    <h2>Data Export</h2>
+                    <p>Download and share research data</p>
+                </div>
+
+                <div class="export-grid">
+                    <div class="export-options card">
+                        <div class="card__body">
+                            <h3>Quick Export</h3>
+                            
+                            <div class="export-buttons">
+                                <button class="btn btn--outline btn--full-width" onclick="exportAllData('csv')">
+                                    <i class="fas fa-file-csv"></i> Download All Data (CSV)
+                                </button>
+                                <button class="btn btn--outline btn--full-width" onclick="exportAllData('json')">
+                                    <i class="fas fa-file-code"></i> Download All Data (JSON)
+                                </button>
+                                <button class="btn btn--outline btn--full-width" onclick="exportCharts()">
+                                    <i class="fas fa-chart-line"></i> Export Charts as Images
+                                </button>
+                                <button class="btn btn--outline btn--full-width" onclick="generateReport()">
+                                    <i class="fas fa-file-pdf"></i> Generate PDF Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-export card">
+                        <div class="card__body">
+                            <h3>Custom Report Builder</h3>
+                            
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="export-checkbox" value="summaryStats" checked>
+                                    <span>Summary Statistics</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="export-checkbox" value="incomeDistribution" checked>
+                                    <span>Income Distribution Data</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="export-checkbox" value="fishProcessing" checked>
+                                    <span>Fish Processing Analysis</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="export-checkbox" value="disasterVulnerability" checked>
+                                    <span>Disaster Vulnerability Assessment</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="export-checkbox" value="sdgFramework" checked>
+                                    <span>SDG Framework Data</span>
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Report Format:</label>
+                                <select id="reportFormat" class="form-control">
+                                    <option value="csv">CSV Spreadsheet</option>
+                                    <option value="json">JSON Data</option>
+                                    <option value="summary">Text Summary</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn--primary btn--full-width" onclick="buildCustomReport()">
+                                <i class="fas fa-cogs"></i> Build Custom Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-actions">
+                <button class="btn btn--secondary" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button class="btn btn--secondary" onclick="resetFilters()">
+                    <i class="fas fa-times-circle"></i> Reset Filters
+                </button>
+                <button class="btn btn--primary" onclick="saveSession()">
+                    <i class="fas fa-save"></i> Save Session
+                </button>
+            </div>
+            <div class="footer-info">
+                <p>&copy; 2025 Bangladesh SDG Research Dashboard | Data updated: Sept 2, 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
